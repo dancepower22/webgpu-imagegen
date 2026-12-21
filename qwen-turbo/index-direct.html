@@ -386,4 +386,4 @@ $('#go').onclick=async()=>{
  }catch(e){log(last+' '+String(e));$('#hint').textContent='已停止，请保留日志'}
  finally{$('#stop').disabled=true;try{await pipe?.dispose()}catch(e){log('释放异常 '+e)}}
 }
-</script></html>
+</script><script src="../studio.js" defer></script></html>

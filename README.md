@@ -4,7 +4,7 @@ Generate AI images locally in your browser, even without a dedicated GPU.
 
 [中文说明](README.zh.md)
 
-Experimental release preview with three standalone Chinese-language pages. Download and extract the project, then open one HTML file in recent Windows Edge with WebGPU enabled. No build step. Shader downloads may require internet access.
+Extract the project and open `index.html` in recent Windows Edge with WebGPU enabled. Select a model at the top of the Chinese interface. Each switch opens the corresponding runner in the same tab. Save results first and select the matching model folder after switching. No build step. Shader downloads may require internet access.
 
 | Model | Open locally | File list (bytes) | Observed generation |
 | --- | --- | --- | --- |
