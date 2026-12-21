@@ -11,6 +11,17 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.set_default_timeout(4000)
     page.goto((root / "index.html").as_uri())
+    for width in [1280, 375]:
+        page.set_viewport_size({"width":width,"height":840})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.screenshot(path=f"/tmp/home-{width}.png",full_page=True)
+    for folder in ["bonsai","dreamlite","qwen-turbo"]:
+        page.click(f'a[href="{folder}/index-direct.html"]')
+        page.wait_for_selector("nav a")
+        if folder == "bonsai":
+            assert page.evaluate("removeButton => document.querySelector('#remove').getBoundingClientRect().left - document.querySelector('#save').getBoundingClientRect().right >= 16")
+        if folder != "qwen-turbo":
+            page.click("nav a")
     for i, name in enumerate(["qwen", "bonsai", "dreamlite"]):
         if i:
             with page.expect_navigation():

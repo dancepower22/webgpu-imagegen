@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = new URL('.', document.querySelector('script[src$="studio.js"]').src)
   const models = [
     ['Qwen Image 2.1 Turbo', 'qwen-turbo/index-direct.html'],
-    ['Bonsai', 'studio-scheduler-direct.html'],
+    ['Bonsai', 'bonsai/index-direct.html'],
     ['DreamLite Mobile', 'dreamlite/index-direct.html']
   ]
   const picker = document.createElement('select')
@@ -16,13 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = sel => document.querySelector(sel)
   const bonsai = current === 1
   const src = ['qwen-turbo-512','bonsai-gpu-512x512','dreamlite-512'][current]
-  const link = document.createElement('link')
-  link.rel = 'stylesheet'
-  link.href = new URL('studio.css', root)
-  document.head.append(link)
   const nav = document.createElement('nav')
-  nav.innerHTML = '<strong>WebGPU ImageGen</strong><button id="guide">模型指南</button>'
+  nav.innerHTML = '<a href="../index.html" title="返回首页"><strong>WebGPU ImageGen</strong></a><button id="guide">模型指南</button>'
   document.body.prepend(nav)
+  nav.querySelector('a').onclick = event => {
+    if (picker.disabled || (!$('#png').hidden && !confirm('返回首页前请保存图片和日志，继续？'))) event.preventDefault()
+  }
   const title = $('h1')
   title.previousElementSibling.remove()
   title.textContent = '生成模型'
@@ -54,6 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   field.value = lighthouse
   if (bonsai) {
+    const favorites = document.createElement('div')
+    favorites.className = 'favorites'
+    $('#save').before(favorites)
+    favorites.append($('#save'),$('#remove'))
     $('#base').textContent = '灯塔 EN'
     $('#size').value = '512'
     $('#size').dispatchEvent(new Event('change'))

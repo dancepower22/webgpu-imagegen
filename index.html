@@ -1,5 +1,41 @@
 <!doctype html>
+<html lang="zh-CN">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WebGPU ImageGen</title>
-<script>location.replace('qwen-turbo/index-direct.html')</script>
-<a href="qwen-turbo/index-direct.html">WebGPU ImageGen</a>
+<link rel="stylesheet" href="studio.css">
+<body class="home">
+<nav><strong>WebGPU ImageGen</strong><button id="guide" onclick="document.querySelector('dialog').showModal()">模型指南</button></nav>
+<article>
+<h1>浏览器本地 AI 生图</h1>
+<p>WebGPU ImageGen 基于 Hugging Face Diffusers 开发。浏览器通过 WebGPU 调用本机显卡计算，从文字生成图片。支持 WebGPU 且内存充足的消费级电脑，即使没有独立显卡也能运行。</p>
+<p>作者在 REDMI Book Pro 16（Core Ultra 7 255H、Arc 140T 核显、32 GB 内存）上实测了以下三款模型。用同一段灯塔提示词生成 512 × 512 图片，Qwen 构图完整，Bonsai 油画笔触细腻，DreamLite 用时最短。</p>
+<h2>首次使用</h2>
+<p>任选一个模型下载，按下列路径存放在项目目录中。已有模型可直接选择原文件夹。着色器可能需要联网。</p>
+<div class="paths">
+<div>Qwen Image 2.1 Turbo · 6.43 GB<code>qwen-turbo/model/</code></div>
+<div>Bonsai · 3.89 GB<code>bonsai/model/</code></div>
+<div>DreamLite Mobile · 5.06 GB<code>dreamlite/model/</code></div>
+</div>
+<h2>选择模型</h2>
+<div class="choices">
+<a href="qwen-turbo/index-direct.html"><img src="images/qwen-turbo-512.png" alt=""><b>Qwen Image 2.1 Turbo</b></a>
+<a href="bonsai/index-direct.html"><img src="images/bonsai-gpu-512x512.png" alt=""><b>Bonsai</b></a>
+<a href="dreamlite/index-direct.html"><img src="images/dreamlite-512.png" alt=""><b>DreamLite Mobile</b></a>
+</div>
+</article>
+<dialog>
+<button id="close" aria-label="关闭" title="关闭" onclick="this.closest('dialog').close()"></button>
+<h2>模型下载与目录</h2>
+<p>按清单保留目录结构，数值是文件字节数。用 Windows Edge 打开画室，选择相应的 model 目录，首次生成建议使用 512 × 512。</p>
+<b>Qwen · 仅研究评估</b>
+<p>在 model 下建三个子目录，各自从对应仓库下载。<a href="qwen.json">文件清单</a><br>
+<a href="https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/tree/main">q</a>
+<a href="https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-GGUF/tree/main">qg</a>
+<a href="https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/tree/main">te</a></p>
+<b>Bonsai · Apache 2.0</b>
+<p><a href="https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit/tree/main">下载模型</a><a href="bonsai.json">文件清单</a></p>
+<b>DreamLite · 仅非商业用途</b>
+<p><a href="https://huggingface.co/carlofkl/DreamLite-mobile/tree/main">下载模型</a><a href="dreamlite.json">文件清单</a></p>
+</dialog>
+</body></html>

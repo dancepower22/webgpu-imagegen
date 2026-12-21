@@ -4,13 +4,15 @@ Generate AI images locally in your browser, even without a dedicated GPU.
 
 [中文说明](README.zh.md) · [Model files](MODELS.md) · [Contributing](CONTRIBUTING.md)
 
+![Model selection](assets/home.png)
+
 ![Chinese-language WebGPU ImageGen interface showing a lighthouse at sunset](assets/studio.png)
 
 ## Quick start
 
 1. Extract the entire project. Use a recent version of Microsoft Edge on Windows with WebGPU and folder access enabled. The app has a Chinese interface and needs no build step.
 2. Download [one supported model](MODELS.md) separately. Keep its folder structure intact.
-3. Open `index.html` in Edge. Choose the model and click **选择模型文件夹**. Folder selection checks files without starting inference.
+3. Open `index.html` in Edge. Click a model on the home page and click **选择模型文件夹**. Folder selection checks files without starting inference.
 4. Start at 512 × 512 with **仅解码** unchecked. Click **生成一张**. The initial lighthouse is a sample. Click **下载 PNG** on the finished image before switching models.
 
 ## One prompt, three models
