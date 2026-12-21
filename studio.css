@@ -97,3 +97,10 @@ body button:disabled{cursor:default}
 #gallery img{aspect-ratio:1;object-fit:contain;background:#eef1ef;border-radius:6px}
 #gallery p{margin:4px 0}
 #gallery button{font-size:14px;padding:5px 10px}
+#modes{padding:0;border:0}
+#modes summary{padding:6px 0;margin:0}
+#modes div{display:flex;align-items:center;gap:5px}
+#modes button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:transparent;color:var(--mint)}
+#modes button:before{display:block;margin:0;--icon:url("data:image/svg+xml,%3Csvg%0A%20%20class%3D%22lucide%20lucide-circle-help%22%0A%20%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0A%20%20width%3D%2224%22%0A%20%20height%3D%2224%22%0A%20%20viewBox%3D%220%200%2024%2024%22%0A%20%20fill%3D%22none%22%0A%20%20stroke%3D%22currentColor%22%0A%20%20stroke-width%3D%222%22%0A%20%20stroke-linecap%3D%22round%22%0A%20%20stroke-linejoin%3D%22round%22%0A%3E%0A%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M12%2017h.01%22%20%2F%3E%0A%3C%2Fsvg%3E%0A")}
+#modes button:hover{background:#edf6f1}
+#modes p{margin:2px 0 10px 22px;line-height:1.75}

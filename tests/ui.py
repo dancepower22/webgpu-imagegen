@@ -63,6 +63,15 @@ with sync_playwright() as pw:
         page.evaluate("""()=>{document.querySelector('#go').disabled=false
           document.querySelector('#go').onclick=()=>new Promise(resolve=>window.finish=resolve)}""")
         assert page.locator("#modes input:checked").count() == 0
+        assert not page.is_visible("#eco")
+        page.click("#modes summary")
+        for mode in ["eco","resume"]:
+            help_button = page.locator(f'[aria-controls="{mode}-help"]')
+            help_button.click()
+            assert page.is_visible(f"#{mode}-help") and not page.is_checked(f"#{mode}")
+            page.locator("#modes").screenshot(path=f"/tmp/{name}-{mode}.png")
+            help_button.press("Enter")
+            assert not page.is_visible(f"#{mode}-help")
         page.check("#eco")
         page.check("#resume")
         page.click("#go")

@@ -138,16 +138,39 @@ document.addEventListener('DOMContentLoaded', () => {
   const eco = $('#eco') || document.createElement('input')
   eco.type = 'checkbox'
   eco.id = 'eco'
-  const modes = document.createElement('div')
+  const modes = document.createElement('details')
   modes.id = 'modes'
-  for (const [input, label] of [
-    [eco, '低负载 · 长边 512，批次间暂停 45 毫秒'],
-    [resume, '仅解码 · 使用同模型、提示词和尺寸的存档']
-  ]) {
-    const row = input.closest('label') || document.createElement('label')
-    row.replaceChildren(input, ' '+label)
-    modes.append(row)
+  const summary = document.createElement('summary')
+  modes.append(summary)
+  const updateModes = () => {
+    summary.textContent = ['高级选项', eco.checked && '低负载', resume.checked && '仅解码'].filter(Boolean).join(' · ')
   }
+  for (const [input, label, explanation] of [
+    [eco, '低负载', '电脑发热或风扇较响时可以尝试。开启后画面长边固定为 512 像素，GPU 每批计算后暂停 45 毫秒。生成可能更慢，降温和降噪效果因设备而异。需要用 Bonsai 生成更大画面时请关闭。'],
+    [resume, '仅解码', '仅在日志确认已保存去噪结果、但图片未生成时使用。用同一浏览器配置打开原页面，选择相同模型和尺寸，保持提示词完全一致。仍需加载模型，但会跳过去噪，直接把存档转成图片。没有匹配存档或想生成新图时请关闭。若显卡挂起或设备丢失，请先保存日志并停止重试。']
+  ]) {
+    const row = document.createElement('div')
+    const name = input.closest('label') || document.createElement('label')
+    name.replaceChildren(input, ' '+label)
+    const help = document.createElement('button')
+    const info = document.createElement('p')
+    info.id = input.id+'-help'
+    info.textContent = explanation
+    info.hidden = true
+    help.type = 'button'
+    help.title = label+'说明'
+    help.setAttribute('aria-label', help.title)
+    help.setAttribute('aria-controls', info.id)
+    help.setAttribute('aria-expanded','false')
+    help.onclick = () => {
+      info.hidden = !info.hidden
+      help.setAttribute('aria-expanded', String(!info.hidden))
+    }
+    input.addEventListener('change',updateModes)
+    row.append(name,help)
+    modes.append(row,info)
+  }
+  updateModes()
   pick.before(modes)
   function favorites(action){
    try{
