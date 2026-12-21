@@ -1,0 +1,55 @@
+"""Browser smoke tests with simulated file handles. No GPU workload."""
+from pathlib import Path
+import json
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    page = browser.new_page()
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.set_default_timeout(4000)
+    page.goto((root / "index.html").as_uri())
+    for i, name in enumerate(["qwen", "bonsai", "dreamlite"]):
+        if i:
+            with page.expect_navigation():
+                page.select_option("main section > select", index=i)
+            assert page.input_value("textarea") == "春日茶馆"
+        page.wait_for_selector("#preview")
+        assert page.eval_on_selector("#preview", "el => el.naturalWidth") == 512
+        for width in [1280, 375]:
+            page.set_viewport_size({"width": width, "height": 840})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.screenshot(path=f"/tmp/{name}-{width}.png", full_page=True)
+        page.click("#guide")
+        page.click("#close")
+        page.fill("textarea", "春日茶馆")
+        assert page.is_disabled("#go")
+        sizes = json.loads((root / (name+".json")).read_text())
+        page.evaluate("""sizes=>{
+          function dir(prefix) {
+            return {
+              getDirectoryHandle: async f=>dir(prefix+f+'/'),
+              getFileHandle: async f=>({getFile:async()=>({
+                size:sizes[prefix+f],
+                text:async()=>JSON.stringify({_class_name:prefix?'QwenImage21Pipeline':'DreamLiteMobilePipeline',sample_sigmas:Array(8)})
+              })})
+            }
+          }
+          window.showDirectoryPicker=async()=>dir('')
+        }""", sizes)
+        page.click("#pick")
+        print(name, page.inner_text("#status"), flush=True)
+        assert page.is_enabled("#go") and page.is_disabled("#stop")
+        page.evaluate("()=>{window.showDirectoryPicker=async()=>{throw new DOMException('cancel','AbortError')}}")
+        page.click("#pick")
+        assert page.is_disabled("#go")
+        page.evaluate("""()=>{document.querySelector('#go').disabled=false
+          document.querySelector('#go').onclick=()=>new Promise(resolve=>window.finish=resolve)}""")
+        page.click("#go")
+        assert page.is_disabled("main section > select")
+        page.evaluate("finish()")
+        assert page.is_enabled("main section > select")
+    assert not errors, errors
+    browser.close()

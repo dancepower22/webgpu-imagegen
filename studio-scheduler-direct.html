@@ -259,8 +259,7 @@ ${e}<|im_end|>
 <style>
 body{width:min(94%,1140px);margin:4vh auto;background:#10171b}main{display:grid;grid-template-columns:1fr 1.15fr;gap:22px}section{padding:22px;margin:18px 0}button,select{font:inherit;font-size:14px;padding:8px 13px;margin:3px;border-radius:10px}button:not(#go),select{color:#e5f0ef;background:#283d45;border:1px solid #40535b}button:hover{filter:brightness(1.2)}textarea{border-radius:12px;margin:14px 0;border:1px solid #40535b;resize:vertical}summary{cursor:pointer;color:#83d9bc}label{display:block;margin:8px 0}#go{font-weight:bold}#gallery,#saved{display:flex;gap:10px;overflow:auto}#gallery img{width:160px;border-radius:10px;display:block}#gallery a{color:#bde8dc}#saved button{min-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#preview{width:100%;border-radius:12px}pre{max-height:300px;overflow:auto}#png img{width:100%;display:block;border-radius:12px}#png{color:#71e5bd}#notice{color:#ffcb86}@media(max-width:820px){main{display:block}}
 </style><small>LOCALMUSE　/　WEBGPU</small><h1>直读版 · 本地画室 · 调度测试版</h1>
-<details><summary>Bonsai 4B · 2-bit　调度模块待实机验证　/　查看其他模型</summary>
-<p>当前可生成的模型为 Bonsai。库中另有 DreamLite Mobile、Qwen Image 2.1 Turbo、FLUX.3 Klein、Ideogram 4.6。需要另备权重并适配核显，尚未接入。</p></details>
+<p>Bonsai 4B · 2-bit</p>
 <main><section><h2>画面描述</h2>
 <button id="zh">都市街拍</button><button id="street">街拍 EN</button><button id="base">灯塔</button><button id="portrait">窗边人像</button>
 <textarea aria-label="提示词" style="width:100%;box-sizing:border-box;font:inherit;background:#102229;color:white;padding:12px" rows="6">A lighthouse on a cliff at dusk, oil painting, warm orange sky and deep blue ocean</textarea>
@@ -269,7 +268,9 @@ body{width:min(94%,1140px);margin:4vh auto;background:#10171b}main{display:grid;
 <select id="ratio"><option value="square">正方形 1:1</option><option value="wide">横幅 4:3</option><option value="tall">竖幅 3:4</option></select></label>
 <label><input type="checkbox" id="eco"> 低负载预览 · 长边 512，批次间休息 45 ms</label>
 <label><input type="checkbox" id="resume"> 仅解码相同提示词和画布的存档</label>
-<p id="dims"></p><button id="go">选择 model 并生成</button><button id="stop" disabled>停止</button>
+<p id="dims"></p><button id="pick">1　选择并检查 model 文件夹</button>
+<p id="check" role="status"></p>
+<button id="go" disabled>2　生成一张</button><button id="stop" disabled>停止</button>
 <p>权重从本机读取，着色器可能联网。非正方形为实验功能，核显仍可能挂起。</p>
 </section><section><small>PREVIEW　/　成品</small><pre>等待生成 · 下方为实测样图</pre>
 <img id="preview" src="teahouse.png" alt="Qwen 春日茶馆">
@@ -434,7 +435,32 @@ historySave().catch(()=>$('#notice').textContent='无法打开历史记录')
 const lib=await import(URL.createObjectURL(new Blob([$('script#lib').textContent],{type:'text/javascript'})))
 const id='prism-ml/bonsai-image-ternary-4B-mlx-2bit'
 $('#stop').onclick=()=>controller.abort()
+$('#pick').onclick=async()=>{
+ root=null
+ $('#pick').disabled=$('#go').disabled=true
+ const status=$('#check')
+ status.textContent='等待选择目录'
+ try{
+  const dir=await window.showDirectoryPicker({mode:'read'})
+  await dir.getFileHandle('model_index.json')
+  for(const [folder,name,size] of [
+   ['text_encoder-mlx-4bit','model.safetensors',2263022529],
+   ['transformer-packed-mflux','diffusion_pytorch_model.safetensors',1425271472],
+   ['vae','diffusion_pytorch_model.safetensors',168120878]
+  ]){
+   const sub=await dir.getDirectoryHandle(folder)
+   const handle=await sub.getFileHandle(name)
+   if((await handle.getFile()).size!==size)throw Error(folder+' 权重大小不符')
+  }
+  root=dir
+  status.textContent='Bonsai · 索引和三项权重检查通过'
+  $('#go').disabled=false
+ }catch(e){
+  status.textContent=e.name==='AbortError'?'已取消选择':'请选择 Bonsai 的 model 目录。'+e.message
+ }finally{$('#pick').disabled=false}
+}
 $('#go').onclick=async()=>{
+ if(!root)return
  let pipe
  [width,height]=dimensions();side=Math.max(width,height);globalThis.eco=$('#eco').checked
  if(![512,768,1024].includes(side))throw Error('无效尺寸')
@@ -444,8 +470,7 @@ $('#go').onclick=async()=>{
  if(!key)return say('请输入提示词')
  const resume=$('#resume').checked
  try{
- root??=await window.showDirectoryPicker({mode:'read'})
- await root.getFileHandle('model_index.json').catch(()=>{root=null;throw Error('请选择 model 文件夹')})
+ $('#pick').disabled=true
  startTrace=performance.now()
  $('#go').disabled=true
  for(const item of [$('#eco'),$('#ratio'),field,$('#zh'),$('#size'),$('#street'),$('#base'),$('#portrait'),$('#resume')])item.disabled=true

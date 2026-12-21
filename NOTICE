@@ -3,3 +3,8 @@ The HTML pages include modified @huggingface/diffusers 0.0.1-preview.2 (Apache-2
 https://www.npmjs.com/package/@huggingface/diffusers/v/0.0.1-preview.2
 Changes include local folder input, GPU batch scheduling and Qwen VAE channel splitting.
 Model weights are distributed separately by their publishers.
+
+Lucide icons 0.468.0 are embedded in studio.css. See assets/LICENSE (ISC and MIT).
+Inline dependency notices are retained in the HTML pages.
+Created using Bonsai Image by Prism ML, DreamLite Mobile by carlofkl and Qwen Image 2.1 Turbo.
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) 2026 Hangzhou Tongyi Laboratory Technology Co., Ltd. All Rights Reserved.

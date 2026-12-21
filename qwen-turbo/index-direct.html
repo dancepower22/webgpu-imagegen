@@ -11,7 +11,7 @@
 <button id="pick">1　选择并检查 model 文件夹</button>
 <p>选择 qwen-turbo 目录下的 model。检查只读本地文件，不启动 GPU。</p>
 <label><input type="checkbox" id="resume"> 仅解码同提示词存档（仍需加载模型）</label><br><button id="go" disabled>2　生成一张</button> <button id="stop" disabled>停止</button>
-<p>权重从本地读取，着色器可能联网。VAE 每组最多 64 个输出通道，整合版待实测，生成可能导致驱动挂起。发生异常请保留日志并停止重试。</p></section>
+<p>权重从本地读取，着色器可能联网。VAE 每组最多 64 个输出通道，生成可能导致驱动挂起。发生异常请保留日志并停止重试。</p></section>
 <section><div id="frame"><span id="hint">等待生成</span><a hidden id="png" download="qwen-turbo-512.png"><img alt="生成结果">下载 PNG</a></div><p id="status" role="status">请先选择模型目录</p></section></main>
 <details open><summary>运行日志</summary><pre></pre></details>
 <script id="lib" type="text/plain">/*!
