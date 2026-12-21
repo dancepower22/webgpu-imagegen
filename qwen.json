@@ -1,0 +1,17 @@
+{
+  "q/LICENSE": 7831,
+  "q/README.md": 15116,
+  "q/model_index.json": 578,
+  "q/processor/chat_template.jinja": 5292,
+  "q/processor/processor_config.json": 1300,
+  "q/processor/tokenizer.json": 11422650,
+  "q/processor/tokenizer_config.json": 705,
+  "q/scheduler/scheduler_config.json": 486,
+  "q/text_encoder/config.json": 1542,
+  "q/text_encoder/generation_config.json": 241,
+  "q/transformer/config.json": 370,
+  "q/vae/config.json": 2172,
+  "q/vae/diffusion_pytorch_model.safetensors": 675508656,
+  "qg/qwen-image-2.1-turbo-Q2_K.gguf": 2466137920,
+  "te/Qwen3-VL-8B-Instruct-Q2_K.gguf": 3281734496
+}

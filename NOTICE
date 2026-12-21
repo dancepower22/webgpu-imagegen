@@ -1,0 +1,5 @@
+WebGPU ImageGen
+The HTML pages include modified @huggingface/diffusers 0.0.1-preview.2 (Apache-2.0).
+https://www.npmjs.com/package/@huggingface/diffusers/v/0.0.1-preview.2
+Changes include local folder input, GPU batch scheduling and Qwen VAE channel splitting.
+Model weights are distributed separately by their publishers.

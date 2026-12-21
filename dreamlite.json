@@ -1,0 +1,18 @@
+{
+  "model_index.json": 525,
+  "scheduler/scheduler_config.json": 481,
+  "text_encoder/config.json": 1546,
+  "text_encoder/generation_config.json": 213,
+  "text_encoder/model.safetensors": 4255140312,
+  "tokenizer/added_tokens.json": 707,
+  "tokenizer/chat_template.jinja": 5292,
+  "tokenizer/merges.txt": 1671853,
+  "tokenizer/special_tokens_map.json": 613,
+  "tokenizer/tokenizer.json": 11422654,
+  "tokenizer/tokenizer_config.json": 5404,
+  "tokenizer/vocab.json": 2776833,
+  "unet/config.json": 1972,
+  "unet/diffusion_pytorch_model.safetensors": 780074688,
+  "vae/config.json": 634,
+  "vae/diffusion_pytorch_model.safetensors": 4903270
+}

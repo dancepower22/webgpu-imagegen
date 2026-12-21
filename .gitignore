@@ -1,0 +1,13 @@
+model/
+models/
+backups/
+backup/
+*.log
+*.gguf
+*.safetensors
+*.f32
+*.part
+.env*
+*.bin
+*.onnx
+.DS_Store
