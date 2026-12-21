@@ -38,26 +38,48 @@ document.addEventListener('DOMContentLoaded', () => {
   const presets = document.createElement('div')
   presets.className = 'presets'
   field.after(presets)
-  presets.append(...document.querySelectorAll('#beacon,#sign,#zh,#street,#base,#portrait'))
-  const lighthouse = '傍晚，悬崖上的一座白色灯塔，暖橙色的天空与深蓝色的大海。油画风格，完整灯塔入画。'
-  const preset = document.createElement('button')
-  preset.textContent = '灯塔'
-  preset.onclick = () => field.value = lighthouse
-  if (!$('#beacon')) presets.prepend(preset)
-  else $('#beacon').textContent = '灯塔'
-  if (current === 2) {
-    const english = document.createElement('button')
-    english.textContent = '灯塔 EN'
-    english.onclick = () => field.value = field.defaultValue
-    presets.append(english)
+  const options = [
+  [
+    "beacon",
+    "灯塔",
+    "傍晚，悬崖上的一座白色灯塔，暖橙色的天空与深蓝色的大海。油画风格，完整灯塔入画。"
+  ],
+  [
+    "sign",
+    "中文招牌",
+    "正面平视拍摄一家现代中式茶馆的门头，画面中央是一块横向深绿色招牌，占画面宽度的四分之三。招牌上只有四个清晰的金色简体汉字“春日茶馆”，从左到右排列，端正楷体，字距均匀。白天自然光，浅色墙面，木质门框，写实摄影，画面中没有其他文字。"
+  ],
+  [
+    "zh",
+    "都市街拍",
+    "白天，繁华都市街头，一位25岁的亚洲女生站在斑马线旁。全身街拍，镜头位于膝盖高度，28毫米广角向上仰拍。她自信地低头看向镜头，嘴角微扬，双手插在外套口袋里，一只脚略向前。嘻哈风格，宽松红色棒球夹克、白色T恤、深蓝色阔腿牛仔裤、厚底白球鞋、银色耳环。微风吹动黑色高马尾。身后是穿行的人群和黄色出租车，玻璃高楼向蓝天延伸。阳光勾勒发丝，脸部光线柔和，真实皮肤质感，人物清晰，背景行人轻微动态模糊，写实潮流杂志摄影。"
+  ],
+  [
+    "street",
+    "街拍 EN",
+    "Low-angle full-body street fashion photograph of a 25-year-old Asian woman standing on a bustling downtown street corner in bright daylight. Camera at knee height, tilted upward, 28mm wide-angle lens. She looks down into the lens with a confident half-smile, one sneaker slightly forward, hands in her jacket pockets. Hip-hop streetwear: oversized red varsity jacket over a white tee, baggy dark denim jeans, chunky white sneakers, silver hoop earrings. A breeze lifts her black ponytail. Pedestrians cross behind her, a yellow taxi passes, glass skyscrapers rise toward a clear blue sky. Sunlight rims her hair, soft reflected light on her face, natural skin texture, sharp focus on her, subtle motion blur in the crowd."
+  ],
+  [
+    "base",
+    "灯塔 EN",
+    "A lighthouse on a cliff at dusk, oil painting, warm orange sky and deep blue ocean"
+  ],
+  [
+    "portrait",
+    "窗边人像",
+    "Photorealistic candid editorial photograph of a 35-year-old East Asian woman with short dark hair and loose strands, wearing a forest green ribbed sweater, seated at a wooden table in a sunlit apartment. Waist-up portrait at eye level. She looks toward the camera with a relaxed smile. Her right hand holds the handle of a white ceramic mug, her left hand rests on an open book, both hands visible. Soft daylight from a large window on the left, natural skin texture, fine pores, subtle catchlights, realistic shadows. Clearly visible wooden bookshelves, a brass reading lamp and a leafy plant behind her. 35mm lens, f/5.6, moderate depth of field, neutral colors, unretouched photography."
+  ]
+]
+  for(const [id,label,value] of options){
+    const button=document.createElement('button')
+    button.id=id
+    button.textContent=label
+    button.onclick=()=>field.value=value
+    presets.append(button)
   }
-  field.value = lighthouse
+  field.value=options[0][2]
+  presets.insertAdjacentHTML('afterend','<div class="favorites"><button id="save">收藏提示词</button><button id="remove">移除当前收藏</button></div><div id="saved"></div>')
   if (bonsai) {
-    const favorites = document.createElement('div')
-    favorites.className = 'favorites'
-    $('#save').before(favorites)
-    favorites.append($('#save'),$('#remove'))
-    $('#base').textContent = '灯塔 EN'
     $('#size').value = '512'
     $('#size').dispatchEvent(new Event('change'))
     $('#saved').after($('#dims'))
@@ -74,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const meta = document.createElement('p')
     meta.id = 'dims'
     meta.textContent = '512 × 512 px · '+(current ? 4 : 8)+' 步 · seed 0'
-    presets.after(meta)
+    $('#saved').after(meta)
     $('#hint').hidden = true
     const img = new Image()
     img.src = new URL('images/'+src+'.png',root)
@@ -110,6 +132,65 @@ document.addEventListener('DOMContentLoaded', () => {
   logs.prepend(download)
   logs.prepend(logs.querySelector('summary'))
   $('main').after(logs)
+  if (!$('#notice')) output.insertAdjacentHTML('beforeend','<p id="notice" role="status"></p>')
+  logs.insertAdjacentHTML('afterend','<h2>最近作品</h2><p>三个模型共保留最近 12 张，点击图片下载。</p><div id="gallery"></div>')
+  $('#resume').parentElement.lastChild.textContent=' 仅解码同模型、提示词和尺寸的存档'
+  function favorites(action){
+   try{
+   const store='localmuse-fav-v1',value=field.value.trim()
+   let list=JSON.parse(localStorage.getItem(store)||'[]')
+   if(action&&value){
+   list=list.filter(x=>x!==value)
+   if(action==='add')list.unshift(value)
+   localStorage.setItem(store,JSON.stringify(list))
+   }
+   $('#saved').replaceChildren()
+   for(const x of list){
+   const button=document.createElement('button')
+   button.textContent=x;button.title=x;button.onclick=()=>{if(!field.disabled)field.value=x}
+   $('#saved').append(button)
+   }
+   }catch{$('#notice').textContent='收藏不可用，请检查浏览器存储权限'}
+  }
+  $('#save').onclick=()=>favorites('add')
+  $('#remove').onclick=()=>favorites('remove')
+  favorites()
+  let urls=[]
+  async function historySave(entry){
+   const db=await new Promise((resolve,reject)=>{
+   const req=indexedDB.open('localmuse-gallery-v1',1)
+   req.onupgradeneeded=()=>req.result.createObjectStore('images',{keyPath:'time'})
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+   })
+   try{
+   const rows=await new Promise((resolve,reject)=>{
+   const tx=db.transaction('images','readwrite'),store=tx.objectStore('images')
+   if(entry)store.put(entry)
+   const req=store.getAll()
+   req.onsuccess=()=>{for(const row of req.result.slice(0,-12))store.delete(row.time)}
+   tx.oncomplete=()=>resolve(req.result.slice(-12).reverse())
+   tx.onabort=()=>reject(tx.error)
+   })
+   urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
+   $('#gallery').replaceChildren()
+   for(const r of rows){
+   const a=document.createElement('a'),img=document.createElement('img')
+   img.src=a.href=URL.createObjectURL(r.blob);urls.push(a.href)
+   a.title=r.key;a.download='imagegen-'+r.time+'.png'
+   const model=r.model||'Bonsai'
+   img.alt=model+' · 下载 PNG'
+   const item=document.createElement('div'),reuse=document.createElement('button')
+   a.append(img,model)
+   reuse.textContent='复用提示词'
+   reuse.onclick=()=>{if(picker.disabled)return;if(field.disabled){if(!confirm('已保存图片和日志，复用此提示词？'))return;try{sessionStorage.setItem(key,r.key)}catch{return}location.reload()}else{field.value=r.key;field.focus()}}
+   const info=document.createElement('p')
+   info.textContent=r.width+' × '+r.height+' · '+r.seconds+' 秒'
+   item.append(a,info,reuse)
+   $('#gallery').append(item)
+   }
+   }finally{db.close()}
+  }
+  historySave().catch(()=>$('#notice').textContent='无法打开历史记录')
   const guide = document.createElement('dialog')
   guide.innerHTML = '<button id="close" aria-label="关闭" title="关闭"></button><h2>模型目录</h2><p>选择包含以下项目的上级目录</p><code></code><p>权重从本机读取，着色器可能联网。提示词、存档或历史可能保留在浏览器中。</p><p>如出现 GPU 设备丢失或驱动挂起，请保存日志并停止重试。</p><a target="_blank" rel="noopener">模型来源与许可</a>'
   document.body.append(guide)
@@ -145,6 +226,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const generating = button === go
       const controls = [...presets.children]
       controls.forEach(el=>el.disabled=true)
+      const started = performance.now()
+      const elapsed = () => ((performance.now()-started)/1000).toFixed(1)
+      const timer = generating && setInterval(()=>caption.lastChild.textContent='处理中 · '+elapsed()+' 秒',500)
       if (generating) {
         go.textContent = '生成中…'
         $('#preview').hidden = true
@@ -152,6 +236,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       try { await run.call(button, event) }
       finally {
+        clearInterval(timer)
+        if (generating && !$('#png').hidden) {
+          try {
+            const image = $('#png img')
+            const seconds = elapsed()
+            await image.decode()
+            const blob = $('#png').imageBlob
+            await historySave({blob,seconds,key:field.value.trim(),model:models[current][0],
+              width:image.naturalWidth,height:image.naturalHeight,time:Date.now()})
+          } catch { $('#notice').textContent='历史保存失败，请直接下载 PNG' }
+        }
         picker.disabled = false
         controls.forEach(el=>el.disabled=field.disabled)
         if (generating) {

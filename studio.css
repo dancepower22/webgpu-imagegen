@@ -92,3 +92,8 @@ body button:disabled{cursor:default}
 .home p{font-size:14px}
 .paths code{display:inline-block;margin-left:8px}
 }
+
+#saved button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gallery img{aspect-ratio:1;object-fit:contain;background:#eef1ef;border-radius:6px}
+#gallery p{margin:4px 0}
+#gallery button{font-size:14px;padding:5px 10px}

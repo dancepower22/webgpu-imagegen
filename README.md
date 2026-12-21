@@ -33,7 +33,7 @@ The **中文招牌** preset tests Chinese lettering with Qwen.
 ## Limits and privacy
 
 - Experimental text-to-image inference. Only Bonsai has selectable dimensions. Start with one tab and one image. Early builds caused driver hangs. Stop on GPU device loss. Save the run log under **运行日志** and review it before sharing.
-- Model weights are read locally. Shader requests may reach hf-mirror.com and huggingface.co. Browser storage may retain prompts, checkpoints and Bonsai history. Save important images separately.
+- Model weights are read locally. Shader requests may reach hf-mirror.com and huggingface.co. Browser storage may retain prompts, checkpoints and a shared gallery of the 12 latest images across models. Save important images separately.
 - Use **仅解码** only after a matching checkpoint has been saved. Keep the model, prompt and dimensions identical. A GPU fault requires diagnosis before retrying.
 
 ## License

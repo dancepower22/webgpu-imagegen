@@ -259,9 +259,7 @@ ${e}<|im_end|>
 <small>LOCALMUSE　/　WEBGPU</small><h1>直读版 · 本地画室 · 调度测试版</h1>
 <p>Bonsai 4B · 2-bit</p>
 <main><section><h2>画面描述</h2>
-<button id="zh">都市街拍</button><button id="street">街拍 EN</button><button id="base">灯塔</button><button id="portrait">窗边人像</button>
 <textarea aria-label="提示词" style="width:100%;box-sizing:border-box;font:inherit;background:#102229;color:white;padding:12px" rows="6">A lighthouse on a cliff at dusk, oil painting, warm orange sky and deep blue ocean</textarea>
-<button id="save">收藏提示词</button><button id="remove">移除当前收藏</button><div id="saved"></div>
 <label>画布 <select id="size"><option>512</option><option selected>768</option><option>1024</option></select>
 <select id="ratio"><option value="square">正方形 1:1</option><option value="wide">横幅 4:3</option><option value="tall">竖幅 3:4</option></select></label>
 <label><input type="checkbox" id="eco"> 低负载预览 · 长边 512，批次间休息 45 ms</label>
@@ -273,7 +271,6 @@ ${e}<|im_end|>
 </section><section><small>PREVIEW　/　成品</small><pre>等待生成 · 下方为实测样图</pre>
 <img id="preview" src="../images/bonsai-gpu-512x512.png" alt="Bonsai 灯塔示例">
 <a hidden id="png"><img alt="本次成品"><strong>下载 PNG</strong></a><p id="notice"></p></section></main>
-<h2>最近作品</h2><p>保留最近 12 张，点击图片下载。重要作品请另存。</p><div id="gallery"></div>
 <details id="logs"><summary>运行日志</summary></details>
 <script type=module>
 const $=s=>document.querySelector(s),say=s=>$('pre').textContent=s
@@ -324,13 +321,8 @@ globalThis.reportBatch=(start,total,batch)=>{
  if(start===0||start%128===0) log(label)
  globalThis.lastBatch=label
 }
-const field=$('textarea'),base=field.value
-$('#base').onclick=()=>{field.value=base}
-$('#portrait').onclick=()=>{field.value="Photorealistic candid editorial photograph of a 35-year-old East Asian woman with short dark hair and loose strands, wearing a forest green ribbed sweater, seated at a wooden table in a sunlit apartment. Waist-up portrait at eye level. She looks toward the camera with a relaxed smile. Her right hand holds the handle of a white ceramic mug, her left hand rests on an open book, both hands visible. Soft daylight from a large window on the left, natural skin texture, fine pores, subtle catchlights, realistic shadows. Clearly visible wooden bookshelves, a brass reading lamp and a leafy plant behind her. 35mm lens, f/5.6, moderate depth of field, neutral colors, unretouched photography."}
-$('#street').onclick=()=>{field.value="Low-angle full-body street fashion photograph of a 25-year-old Asian woman standing on a bustling downtown street corner in bright daylight. Camera at knee height, tilted upward, 28mm wide-angle lens. She looks down into the lens with a confident half-smile, one sneaker slightly forward, hands in her jacket pockets. Hip-hop streetwear: oversized red varsity jacket over a white tee, baggy dark denim jeans, chunky white sneakers, silver hoop earrings. A breeze lifts her black ponytail. Pedestrians cross behind her, a yellow taxi passes, glass skyscrapers rise toward a clear blue sky. Sunlight rims her hair, soft reflected light on her face, natural skin texture, sharp focus on her, subtle motion blur in the crowd."}
-$('#zh').onclick=()=>{field.value="\u767d\u5929\uff0c\u7e41\u534e\u90fd\u5e02\u8857\u5934\uff0c\u4e00\u4f4d25\u5c81\u7684\u4e9a\u6d32\u5973\u751f\u7ad9\u5728\u6591\u9a6c\u7ebf\u65c1\u3002\u5168\u8eab\u8857\u62cd\uff0c\u955c\u5934\u4f4d\u4e8e\u819d\u76d6\u9ad8\u5ea6\uff0c28\u6beb\u7c73\u5e7f\u89d2\u5411\u4e0a\u4ef0\u62cd\u3002\u5979\u81ea\u4fe1\u5730\u4f4e\u5934\u770b\u5411\u955c\u5934\uff0c\u5634\u89d2\u5fae\u626c\uff0c\u53cc\u624b\u63d2\u5728\u5916\u5957\u53e3\u888b\u91cc\uff0c\u4e00\u53ea\u811a\u7565\u5411\u524d\u3002\u563b\u54c8\u98ce\u683c\uff0c\u5bbd\u677e\u7ea2\u8272\u68d2\u7403\u5939\u514b\u3001\u767d\u8272T\u6064\u3001\u6df1\u84dd\u8272\u9614\u817f\u725b\u4ed4\u88e4\u3001\u539a\u5e95\u767d\u7403\u978b\u3001\u94f6\u8272\u8033\u73af\u3002\u5fae\u98ce\u5439\u52a8\u9ed1\u8272\u9ad8\u9a6c\u5c3e\u3002\u8eab\u540e\u662f\u7a7f\u884c\u7684\u4eba\u7fa4\u548c\u9ec4\u8272\u51fa\u79df\u8f66\uff0c\u73bb\u7483\u9ad8\u697c\u5411\u84dd\u5929\u5ef6\u4f38\u3002\u9633\u5149\u52fe\u52d2\u53d1\u4e1d\uff0c\u8138\u90e8\u5149\u7ebf\u67d4\u548c\uff0c\u771f\u5b9e\u76ae\u80a4\u8d28\u611f\uff0c\u4eba\u7269\u6e05\u6670\uff0c\u80cc\u666f\u884c\u4eba\u8f7b\u5fae\u52a8\u6001\u6a21\u7cca\uff0c\u5199\u5b9e\u6f6e\u6d41\u6742\u5fd7\u6444\u5f71\u3002"}
+const field=$('textarea')
 let key,side,width,height
-$("#street").click()
 
 function verify(x){
  if(!(x instanceof Float32Array)||x.length!==width*height/2||!x.every(Number.isFinite)||!x.some(Boolean))throw Error('中间结果异常')
@@ -381,54 +373,6 @@ function dimLabel(){
 }
 for(const el of ['#eco','#size','#ratio'])$(el).onchange=dimLabel
 dimLabel()
-function favorites(action){
- try{
- const store='localmuse-fav-v1',value=field.value.trim()
- let list=JSON.parse(localStorage.getItem(store)||'[]')
- if(action&&value){
- list=list.filter(x=>x!==value)
- if(action==='add')list.unshift(value)
- localStorage.setItem(store,JSON.stringify(list))
- }
- $('#saved').replaceChildren()
- for(const x of list){
- const button=document.createElement('button')
- button.textContent=x;button.title=x;button.onclick=()=>{if(!field.disabled)field.value=x}
- $('#saved').append(button)
- }
- }catch{$('#notice').textContent='收藏不可用，请检查浏览器存储权限'}
-}
-$('#save').onclick=()=>favorites('add')
-$('#remove').onclick=()=>favorites('remove')
-favorites()
-let urls=[]
-async function historySave(entry){
- const db=await new Promise((resolve,reject)=>{
- const req=indexedDB.open('localmuse-gallery-v1',1)
- req.onupgradeneeded=()=>req.result.createObjectStore('images',{keyPath:'time'})
- req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
- })
- try{
- const rows=await new Promise((resolve,reject)=>{
- const tx=db.transaction('images','readwrite'),store=tx.objectStore('images')
- if(entry)store.put(entry)
- const req=store.getAll()
- req.onsuccess=()=>{for(const row of req.result.slice(0,-12))store.delete(row.time)}
- tx.oncomplete=()=>resolve(req.result.slice(-12).reverse())
- tx.onabort=()=>reject(tx.error)
- })
- urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
- $('#gallery').replaceChildren()
- for(const r of rows){
- const a=document.createElement('a'),img=document.createElement('img')
- img.src=a.href=URL.createObjectURL(r.blob);urls.push(a.href)
- a.title=r.key;a.download='localmuse-'+r.time+'.png'
- a.append(img,r.width+' × '+r.height+' · '+r.seconds+' 秒')
- $('#gallery').append(a)
- }
- }finally{db.close()}
-}
-historySave().catch(()=>$('#notice').textContent='无法打开历史记录')
 
 const lib=await import(URL.createObjectURL(new Blob([$('script#lib').textContent],{type:'text/javascript'})))
 const id='prism-ml/bonsai-image-ternary-4B-mlx-2bit'
@@ -488,9 +432,9 @@ $('#go').onclick=async()=>{
  const ready=performance.now()
  log('进入 pipe 调用');const {images}=await pipe({prompt:key,width,height,num_inference_steps:4,generator:new lib.Generator().manual_seed(0),signal,progress_callback:(s,i,n,info)=>progress([s,info?.message,i==null?'':i+'/'+n].filter(Boolean).join(' '))})
  const blob=await images[0].toBlob()
+ $('#png').imageBlob=blob
  const url=URL.createObjectURL(blob)
  $('#preview').hidden=true
- await historySave({blob,key,width,height,time:Date.now(),seconds:((performance.now()-startTrace)/1000).toFixed(1)}).catch(e=>$('#notice').textContent='历史保存失败，请立即下载 PNG')
  $('#png img').src=$('#png').href=url;$('#png').hidden=false
  log('总耗时 '+((performance.now()-startTrace)/1000).toFixed(1)+' 秒')
  say('加载 '+((ready-start)/1000).toFixed(1)+' 秒 · 生成 '+((performance.now()-ready)/1000).toFixed(1)+' 秒。点击下方绿色按钮保存 PNG。')

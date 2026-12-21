@@ -4,7 +4,6 @@
 <small>LOCALMUSE　 /　独立测试版</small><h1>直读版 · Qwen Image 2.1 Turbo · Q2_K</h1>
 <p>512 × 512　·　8 步　·　种子 0　·　<a href="model/q/LICENSE">Qwen Research License</a> · 仅研究评估，商用需另获授权</p>
 <main><section><label for="prompt">画面描述</label>
-<div><button id="beacon">灯塔对照</button> <button id="sign">中文招牌</button></div>
 <textarea id="prompt" rows="5">傍晚，悬崖上的一座白色灯塔，暖橙色的天空与深蓝色的大海。油画风格，完整灯塔入画。</textarea>
 <button id="pick">1　选择并检查 model 文件夹</button>
 <p>选择 qwen-turbo 目录下的 model。检查只读本地文件，不启动 GPU。</p>
@@ -297,9 +296,6 @@ window.fetch=async(input,opt={})=>{
  Object.defineProperty(r,'url',{value:u.href});return r
 }
 const lib=await import(URL.createObjectURL(new Blob([$('#lib').textContent],{type:'text/javascript'})))
-const original=$('#prompt').value
-$('#beacon').onclick=()=>{$('#prompt').value=original}
-$('#sign').onclick=()=>{$('#prompt').value='正面平视拍摄一家现代中式茶馆的门头，画面中央是一块横向深绿色招牌，占画面宽度的四分之三。招牌上只有四个清晰的金色简体汉字“春日茶馆”，从左到右排列，端正楷体，字距均匀。白天自然光，浅色墙面，木质门框，写实摄影，画面中没有其他文字。'}
 $('#pick').onclick=async()=>{
  $('#go').disabled=true;$('#pick').disabled=true;files.clear()
  try{
@@ -378,6 +374,7 @@ $('#go').onclick=async()=>{
  last='VAE 解码';log(last)
  const images=[await pipe.decode_latents(packed,{width:512,height:512})]
  const blob=await images[0].toBlob()
+ $('#png').imageBlob=blob
  $('#png img').src=$('#png').href=URL.createObjectURL(blob)
  $('#hint').hidden=true;$('#png').hidden=false
  log('加载 '+((ready-start)/1000).toFixed(1)+' 秒 · 生成 '+((performance.now()-ready)/1000).toFixed(1)+' 秒')

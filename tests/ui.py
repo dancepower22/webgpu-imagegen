@@ -36,6 +36,10 @@ with sync_playwright() as pw:
         page.click("#guide")
         page.click("#close")
         page.fill("textarea", "春日茶馆")
+        assert page.locator(".presets button").count() == 6
+        if not i:
+            page.click("#save")
+        assert page.inner_text("#saved button") == "春日茶馆"
         assert page.is_disabled("#go")
         sizes = json.loads((root / (name+".json")).read_text())
         page.evaluate("""sizes=>{
@@ -60,7 +64,22 @@ with sync_playwright() as pw:
           document.querySelector('#go').onclick=()=>new Promise(resolve=>window.finish=resolve)}""")
         page.click("#go")
         assert page.is_disabled("main section > select")
-        page.evaluate("finish()")
+        page.evaluate("""async()=>{
+          const canvas=document.createElement('canvas')
+          const blob=await new Promise(done=>canvas.toBlob(done))
+          const a=document.querySelector('#png')
+          a.imageBlob=blob
+          a.querySelector('img').src=a.href=URL.createObjectURL(blob)
+          a.hidden=false
+          finish()
+        }""")
+        page.wait_for_selector("main section > select:enabled")
+        assert page.locator("#gallery a").count() == i+1
+        assert ["Qwen","Bonsai","DreamLite"][i] in page.inner_text("#gallery a:first-child")
+        page.fill("textarea","test")
+        page.locator("#gallery button").first.click()
+        assert page.input_value("textarea")=="春日茶馆"
+        page.evaluate("document.querySelector('#png').hidden=true")
         assert page.is_enabled("main section > select")
     assert not errors, errors
     browser.close()

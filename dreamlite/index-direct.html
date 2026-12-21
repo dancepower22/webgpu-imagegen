@@ -340,6 +340,7 @@ $('#go').onclick=async()=>{
  last=stage+(i?' '+i+'/'+n:'');log(last)
  }})
  const blob=await images[0].toBlob()
+ $('#png').imageBlob=blob
  $('#png img').src=$('#png').href=URL.createObjectURL(blob)
  $('#hint').hidden=true;$('#png').hidden=false
  log('加载 '+((ready-start)/1000).toFixed(1)+' 秒 · 生成 '+((performance.now()-ready)/1000).toFixed(1)+' 秒')
