@@ -21,3 +21,15 @@ Create three subfolders under a single directory. Remove the first path componen
 - [te](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/tree/main) · Qwen3-VL-8B-Instruct-Q2_K.gguf
 
 Select the parent of q, qg and te. 选择同时包含这三个目录的文件夹。
+
+## Evaluation images · 评测图片
+
+| Files | Origin | Model terms |
+| --- | --- | --- |
+| images/bonsai-gpu-512x512.png | Prism ML Bonsai Image | [Apache 2.0](https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit/blob/main/LICENSE) |
+| images/dreamlite-512.png | carlofkl DreamLite Mobile | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| images/qwen-turbo-512.png, teahouse.png | Qwen Image 2.1 Turbo | [Qwen Research License](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE) |
+
+These images document local evaluation runs. The screenshots in assets also show those outputs. Model terms govern the models. This project makes no separate grant of rights to the generated images under its code license. Check the terms applicable to your intended use before redistribution or commercial use.
+
+以上图片来自本地评测，assets 目录中的界面截图也包含评测结果。表中列出模型自身的许可。项目代码许可未另行授予生成图片的使用权。转载或商用前请按具体用途核实相关权利。

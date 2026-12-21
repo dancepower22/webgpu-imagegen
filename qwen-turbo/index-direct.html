@@ -1,7 +1,7 @@
 <!-- WebGPU ImageGen: modified Diffusers runtime, local model loading and GPU scheduling. See NOTICE. -->
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WebGPU ImageGen · Qwen</title>
 <link rel="stylesheet" href="../studio.css">
-<small>LOCALMUSE　 /　独立测试版</small><h1>直读版 · Qwen Image 2.1 Turbo · Q2_K</h1>
+<small>WebGPU ImageGen</small><h1>Qwen Image 2.1 Turbo</h1>
 <p>512 × 512　·　8 步　·　种子 0　·　<a href="model/q/LICENSE">Qwen Research License</a> · 仅研究评估，商用需另获授权</p>
 <main><section><label for="prompt">画面描述</label>
 <textarea id="prompt" rows="5">傍晚，悬崖上的一座白色灯塔，暖橙色的天空与深蓝色的大海。油画风格，完整灯塔入画。</textarea>
@@ -208,7 +208,7 @@ fn main() {
  try{
  const u=new URL(input)
  return /\.(safetensors|gguf)$/i.test(u.pathname)&&(
- (u.hostname==='localmuse.invalid'&&u.pathname.startsWith('/dreamlite/'))||
+ (u.hostname==='webgpu-imagegen.invalid'&&u.pathname.startsWith('/dreamlite/'))||
  (u.hostname==='huggingface.co'&&/^\/(prism-ml\/bonsai-image-ternary-4B-mlx-2bit|Qwen\/Qwen-Image-2.1-Turbo|unsloth\/Qwen-Image-2.1-Turbo-GGUF|unsloth\/Qwen3-VL-8B-Instruct-GGUF)\/resolve\/main\//.test(u.pathname)))
  }catch{return false}
 }

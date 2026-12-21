@@ -1,5 +1,7 @@
 # WebGPU ImageGen
 
+[v0.1.0 preview · Release notes](CHANGELOG.md)
+
 Generate AI images locally in your browser, even without a dedicated GPU.
 
 [中文说明](README.zh.md) · [Model files](MODELS.md) · [Contributing](CONTRIBUTING.md)

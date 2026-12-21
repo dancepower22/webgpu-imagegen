@@ -1,7 +1,7 @@
 <!-- WebGPU ImageGen: modified Diffusers runtime, local model loading and GPU scheduling. See NOTICE. -->
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WebGPU ImageGen · DreamLite</title>
 <link rel="stylesheet" href="../studio.css">
-<small>LOCALMUSE　 /　独立测试版</small><h1>直读版 · DreamLite Mobile</h1>
+<small>WebGPU ImageGen</small><h1>DreamLite Mobile</h1>
 <p>512 × 512　·　4 步　·　种子 0　·　CC BY-NC 4.0 仅限非商业用途</p>
 <main><section><label for="prompt">画面描述</label>
 <textarea id="prompt" rows="5">A lighthouse on a cliff at dusk, oil painting, warm orange sky and deep blue ocean</textarea>
@@ -208,7 +208,7 @@ fn main() {
  try{
  const u=new URL(input)
  return /\.(safetensors|gguf)$/i.test(u.pathname)&&(
- (u.hostname==='localmuse.invalid'&&u.pathname.startsWith('/dreamlite/'))||
+ (u.hostname==='webgpu-imagegen.invalid'&&u.pathname.startsWith('/dreamlite/'))||
  (u.hostname==='huggingface.co'&&/^\/(prism-ml\/bonsai-image-ternary-4B-mlx-2bit|Qwen\/Qwen-Image-2.1-Turbo|unsloth\/Qwen-Image-2.1-Turbo-GGUF|unsloth\/Qwen3-VL-8B-Instruct-GGUF)\/resolve\/main\//.test(u.pathname)))
  }catch{return false}
 }
@@ -248,7 +248,7 @@ ${e}<|im_end|>
 </script>
 <script type=module>
 const $=q=>document.querySelector(q), sizes={"model_index.json": 525, "scheduler/scheduler_config.json": 481, "text_encoder/config.json": 1546, "text_encoder/generation_config.json": 213, "text_encoder/model.safetensors": 4255140312, "tokenizer/added_tokens.json": 707, "tokenizer/chat_template.jinja": 5292, "tokenizer/merges.txt": 1671853, "tokenizer/special_tokens_map.json": 613, "tokenizer/tokenizer.json": 11422654, "tokenizer/tokenizer_config.json": 5404, "tokenizer/vocab.json": 2776833, "unet/config.json": 1972, "unet/diffusion_pytorch_model.safetensors": 780074688, "vae/config.json": 634, "vae/diffusion_pytorch_model.safetensors": 4903270}
-const files=new Map(),native=fetch.bind(window),url='https://localmuse.invalid/dreamlite'
+const files=new Map(),native=fetch.bind(window),url='https://webgpu-imagegen.invalid/dreamlite'
 let pipe,control,start=performance.now(),last=''
 function log(msg){
  $('#status').textContent=msg

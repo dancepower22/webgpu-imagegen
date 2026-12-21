@@ -1,5 +1,7 @@
 # WebGPU ImageGen
 
+[v0.1.0 预览版 · 更新记录](CHANGELOG.md)
+
 即使没有独立显卡，也能在浏览器中本地生成 AI 图像。
 
 [English](README.md) · [模型下载与许可](MODELS.md) · [贡献指南](CONTRIBUTING.md)
