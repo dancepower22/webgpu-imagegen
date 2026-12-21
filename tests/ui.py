@@ -62,7 +62,12 @@ with sync_playwright() as pw:
         assert page.is_disabled("#go")
         page.evaluate("""()=>{document.querySelector('#go').disabled=false
           document.querySelector('#go').onclick=()=>new Promise(resolve=>window.finish=resolve)}""")
+        assert page.locator("#modes input:checked").count() == 0
+        page.check("#eco")
+        page.check("#resume")
         page.click("#go")
+        assert page.evaluate("globalThis.eco")
+        assert page.is_disabled("#eco") and page.is_disabled("#resume")
         assert page.is_disabled("main section > select")
         page.evaluate("""async()=>{
           const canvas=document.createElement('canvas')

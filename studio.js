@@ -134,7 +134,21 @@ document.addEventListener('DOMContentLoaded', () => {
   $('main').after(logs)
   if (!$('#notice')) output.insertAdjacentHTML('beforeend','<p id="notice" role="status"></p>')
   logs.insertAdjacentHTML('afterend','<h2>最近作品</h2><p>三个模型共保留最近 12 张，点击图片下载。</p><div id="gallery"></div>')
-  $('#resume').parentElement.lastChild.textContent=' 仅解码同模型、提示词和尺寸的存档'
+  const resume = $('#resume')
+  const eco = $('#eco') || document.createElement('input')
+  eco.type = 'checkbox'
+  eco.id = 'eco'
+  const modes = document.createElement('div')
+  modes.id = 'modes'
+  for (const [input, label] of [
+    [eco, '低负载 · 长边 512，批次间暂停 45 毫秒'],
+    [resume, '仅解码 · 使用同模型、提示词和尺寸的存档']
+  ]) {
+    const row = input.closest('label') || document.createElement('label')
+    row.replaceChildren(input, ' '+label)
+    modes.append(row)
+  }
+  pick.before(modes)
   function favorites(action){
    try{
    const store='localmuse-fav-v1',value=field.value.trim()
@@ -224,7 +238,8 @@ document.addEventListener('DOMContentLoaded', () => {
       event.stopImmediatePropagation()
       picker.disabled = true
       const generating = button === go
-      const controls = [...presets.children]
+      const controls = [...presets.children, eco, resume]
+      if (generating) globalThis.eco = eco.checked
       controls.forEach(el=>el.disabled=true)
       const started = performance.now()
       const elapsed = () => ((performance.now()-started)/1000).toFixed(1)

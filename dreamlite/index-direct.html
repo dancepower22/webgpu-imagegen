@@ -127,6 +127,7 @@ export function scheduleGPU({ device, groups, encode, limit = 8, pauseMs = 0,
 
 function dreamGraph(rt,steps,stage){
  return scheduleGPU({device:rt.host.device,groups:kp(steps),encode:Tp,stage,
+ pauseMs:globalThis.eco ? 45 : 0,
  limit:stage==="VAE"?1:4,signal:globalThis.dreamSignal,
  contextError:()=>Bn(rt),report:globalThis.dreamBatch})
 }
